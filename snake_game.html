@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Snake Game – Neon Arcade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="topbar">
+        <div class="title">
+          <div class="logo">S</div>
+          <div>
+            <h1>Snake – Neon Arcade</h1>
+            <div class="small">Arcade minimalis • Canvas API • Responsive</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="score" id="scoreDisplay">Score: 0</div>
+          <button class="btn" id="modeToggle">Mode: Neon</button>
+          <button class="btn primary" id="startBtn">Mulai</button>
+        </div>
+      </div>
+
+      <div class="game-wrap">
+        <div class="viewport">
+          <div class="hud">
+            <div class="small">Level: <span id="levelDisplay">1</span></div>
+            <div class="small">Kecepatan: <span id="speedDisplay">5</span></div>
+          </div>
+
+          <canvas id="gameCanvas" width="640" height="640" aria-label="Snake game canvas"></canvas>
+
+          <!-- Mobile touch controls -->
+          <div class="touch-controls" id="touchControls">
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+              <div class="touch-button" data-dir="up">▲</div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <div class="touch-button" data-dir="left">◀</div>
+                <div style="width:56px"></div>
+                <div class="touch-button" data-dir="right">▶</div>
+              </div>
+              <div class="touch-button" data-dir="down">▼</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="sidebar">
+          <div class="panel">
+            <h3 style="margin-bottom:8px">Instruksi</h3>
+            <div class="small">Gunakan panah / WASD untuk mengontrol ular. Di mobile, pakai tombol sentuh di bawah kanvas.</div>
+            <hr style="margin:8px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+            <div class="small">Fitur:
+              <ul style="margin-top:8px;line-height:1.6">
+                <li>Grid halus di background</li>
+                <li>Ular neon & makanan bulat</li>
+                <li>Skor, level, kecepatan</li>
+                <li>Suara makan & game over (WebAudio)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-bottom:8px">Pengaturan</h3>
+            <div style="display:flex;gap:8px;margin-bottom:8px">
+              <label class="small">Ukuran grid:
+                <select id="gridSize" style="margin-left:6px;padding:6px;border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,0.04);">
+                  <option value="16">16</option>
+                  <option value="20" selected>20</option>
+                  <option value="24">24</option>
+                </select>
+              </label>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <label class="small">Suara: <input type="checkbox" id="soundToggle" checked style="margin-left:6px"></label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
